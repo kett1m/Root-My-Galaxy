@@ -26,6 +26,22 @@ class TargetProfileTest {
         assertFalse(profile.matches(snapshot("SM-S938N", "6.6.102-android15-8-build")))
     }
 
+    @Test
+    fun matchesAfze1S918bOnSameKernelBuild() {
+        val afze1 = TargetProfile(
+            profileId = "dm3q-S918BXXSAFZE1",
+            displayName = "Galaxy S23 Ultra SM-S918B (S918BXXSAFZE1)",
+            models = setOf("SM-S918B"),
+            kernelVersions = setOf("5.15.189"),
+            exploit = RemoteArtifact("https://example.invalid/exploit", 1),
+            kernelSu = RemoteArtifact("https://example.invalid/ksud", 1),
+        )
+        // AFZE1 ships kernel build 33413713, identical to AFZF5.
+        assertTrue(afze1.matches(snapshot("SM-S918B", "5.15.189-android13-8-33413713-abS918BXXSAFZE1")))
+        assertFalse(afze1.matches(snapshot("SM-S9180", "5.15.189-android13-8-33413713-abS918BXXSAFZE1")))
+        assertFalse(afze1.matches(snapshot("SM-S918B", "5.15.153-android13-8-build")))
+    }
+
     private fun snapshot(
         model: String,
         kernelRelease: String,
